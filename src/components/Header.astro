@@ -1,0 +1,99 @@
+---
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/our-story", label: "Our Story" },
+  { href: "/historical-places", label: "Historical Places" },
+  { href: "/churches", label: "Churches" },
+  { href: "/people", label: "People" },
+  { href: "/community-life", label: "Community Life" },
+  { href: "/contact", label: "Contact" },
+];
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <a href="/" class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 4 C10 4 6 8 6 13 C6 20 16 28 16 28 C16 28 26 20 26 13 C26 8 22 4 16 4 Z" fill="currentColor"/>
+      <circle cx="16" cy="13" r="3" fill="#F6F0E3"/>
+    </svg>
+    <span class="wordmark">Gxulu</span>
+    <span class="subtitle">Nyandeni · Eastern Cape</span>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      {nav.map(({ href, label }) => (
+        <li>
+          <a href={href} aria-current={currentPath === href ? "page" : undefined}>{label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
+    border-bottom: var(--hairline);
+  }
+  .site-header .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+  }
+  .site-header .mark {
+    width: 28px;
+    height: 28px;
+    color: var(--ochre);
+    align-self: center;
+  }
+  .site-header .wordmark {
+    font-size: var(--step-2);
+    line-height: 1;
+    font-weight: normal;
+  }
+  .site-header .subtitle {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--ink-soft);
+  }
+  .site-header nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .site-header nav a {
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .site-header nav a:hover {
+    color: var(--ochre);
+    border-bottom-color: var(--ochre);
+  }
+  .site-header nav a[aria-current="page"] {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+  @media (max-width: 640px) {
+    .site-header .subtitle { display: none; }
+  }
+</style>

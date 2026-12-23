@@ -1,0 +1,146 @@
+---
+import Base from "../layouts/Base.astro";
+import RuleDouble from "../components/RuleDouble.astro";
+import MarginNote from "../components/MarginNote.astro";
+import Stamp from "../components/Stamp.astro";
+import VillageMap from "../components/VillageMap.astro";
+import { getCollection, render } from "astro:content";
+
+const entries = await getCollection("places");
+const sorted = entries.sort((a, b) => a.id.localeCompare(b.id));
+const rendered = await Promise.all(
+  sorted.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  }))
+);
+---
+
+<Base title="Historical Places">
+  <h1>Historical Places</h1>
+  <p class="small-caps">Places the community remembers</p>
+
+  <p>The places of Gxulu, recorded with the community. Each entry shows
+  its name, location, why it matters, and any stories attached. Where
+  no public record exists, we say so — and mark it for elder
+  consultation.</p>
+
+  <MarginNote label="This page is deliberately incomplete">
+    What is below is what we know so far. If you know a place that
+    is not here, or a story about one that is,
+    <a href="/share-your-story">tell us</a>.
+  </MarginNote>
+
+  <RuleDouble />
+
+  <div class="places-wrapper">
+    <figure class="map-figure">
+      <VillageMap />
+      <figcaption>
+        A working sketch of Gxulu — not to scale. Tap a number to see
+        the place.
+      </figcaption>
+    </figure>
+
+    <ol class="register">
+      {rendered.map(({ entry, Content }, i) => (
+        <li id={`place-${i + 1}`} class="place-card">
+          <span class="index">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{entry.data.title}</h3>
+          {entry.data.location && (
+            <p class="location small-caps">{entry.data.location}</p>
+          )}
+          {entry.data.why_it_matters && (
+            <p class="muted">
+              <strong class="small-caps">Why it matters:</strong>{" "}
+              {entry.data.why_it_matters}
+            </p>
+          )}
+          <div class="body"><Content /></div>
+          <Stamp status={entry.data.status} />
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <RuleDouble />
+
+  <MarginNote label="More places to be added">
+    This list is being built with community elders.
+    <a href="/share-your-story">Tell us about a place</a>.
+  </MarginNote>
+</Base>
+
+<style is:global>
+  .places-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    margin: var(--space-5) 0;
+  }
+  @media (min-width: 768px) {
+    .places-wrapper {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: start;
+    }
+    .map-figure {
+      position: sticky;
+      top: var(--space-4);
+    }
+  }
+  .map-figure {
+    margin: 0;
+  }
+  .map-figure figcaption {
+    margin-top: var(--space-2);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  .register {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .place-card {
+    position: relative;
+    border: var(--hairline);
+    background: var(--paper);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+    scroll-margin-top: var(--space-5);
+    transition: background var(--motion), border-color var(--motion);
+  }
+  .place-card .index {
+    position: absolute;
+    top: .6rem;
+    right: .8rem;
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    letter-spacing: .1em;
+    color: var(--ink-soft);
+  }
+  .place-card h3 {
+    margin: 0 0 var(--space-2);
+    padding-right: 2.5em;
+  }
+  .place-card .location {
+    margin: 0 0 var(--space-2);
+  }
+  .place-card .body > :last-child {
+    margin-bottom: 0;
+  }
+  .place-card:target {
+    background: var(--paper-deep);
+    border-color: var(--ochre);
+    box-shadow: inset 3px 0 0 var(--ochre);
+  }
+
+  /* Pin highlights when its card is targeted */
+  .places-wrapper:has(#place-1:target) .map-pin[href="#place-1"] .pin-dot { fill: var(--hill); }
+  .places-wrapper:has(#place-2:target) .map-pin[href="#place-2"] .pin-dot { fill: var(--hill); }
+  .places-wrapper:has(#place-3:target) .map-pin[href="#place-3"] .pin-dot { fill: var(--hill); }
+</style>

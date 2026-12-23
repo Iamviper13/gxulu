@@ -1,0 +1,78 @@
+/* Gxulu Village Memory Project - print stylesheet.
+ * Reading room rules: black on white, no chrome, links expanded,
+ * margin notes become footnotes, breaks respected.
+ */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    max-width: none;
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  /* Hide interactive chrome */
+  .site-header,
+  .site-footer,
+  .nav-index,
+  .share-cta,
+  .print-button,
+  nav {
+    display: none !important;
+  }
+
+  /* Links - expand hrefs so print version is self-contained */
+  a { color: #000; text-decoration: underline; }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 85%;
+    color: #444;
+  }
+
+  /* Headings - keep with following content */
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000;
+  }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; break-before: auto; }
+
+  /* Cards, stamps, notes - do not split mid-block */
+  .ledger-card,
+  .stamp,
+  .margin-note,
+  blockquote,
+  figure,
+  table {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Margin notes remain italic - they read as voice annotations */
+  .margin-note {
+    font-style: italic;
+    color: #222;
+    border-left: 1px solid #999;
+    padding-left: 1em;
+  }
+
+  /* Stamps - borders still visible on paper */
+  .stamp {
+    border: 1px solid #000;
+    color: #000;
+  }
+
+  /* Figures - keep image and caption together */
+  figure { margin: 1em 0; }
+  figcaption { font-size: 9pt; color: #333; }
+
+  /* Tables - light gridlines */
+  table { border-collapse: collapse; width: 100%; }
+  th, td {
+    border: 1px solid #999;
+    padding: .35em .5em;
+    text-align: left;
+  }
+}

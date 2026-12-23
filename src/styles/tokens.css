@@ -1,0 +1,60 @@
+/* Gxulu Village Memory Project - design tokens
+ * Paper over chrome. Rules over shadows. Print first.
+ */
+:root {
+  /* Paper and ink */
+  --ink: #211C17;
+  --ink-soft: #4A4238;
+  --paper: #F6F0E3;
+  --paper-deep: #EDE4D1;
+  --rule: rgba(33, 28, 23, .18);
+
+  /* Landscape accents */
+  --ochre: #B4632A;
+  --hill: #35513F;
+  --sky: #6E8CA0;
+  --maize: #D9A441;
+
+  /* Semantic status */
+  --status-confirmed: var(--hill);
+  --status-awaiting: var(--ochre);
+  --status-record: var(--ink-soft);
+
+  /* Typography - system serif for zero cost, zero requests.
+   * Fraunces (self-hosted subset) is a Phase 2 upgrade.
+   */
+  --font-display: Georgia, "Times New Roman", "Iowan Old Style", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Type scale (1.25 ratio, base 18px) */
+  --step--1: 0.8rem;
+  --step-0: 1.125rem;
+  --step-1: 1.4rem;
+  --step-2: 1.75rem;
+  --step-3: 2.2rem;
+  --step-4: 2.75rem;
+  --step-display: clamp(2.5rem, 6vw, 4rem);
+  --lh-body: 1.6;
+  --lh-tight: 1.2;
+  --lh-display: 1.1;
+
+  /* Layout */
+  --measure: 68ch;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --radius: 2px;
+  --hairline: 1px solid var(--rule);
+
+  /* Motion */
+  --motion: 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0ms; }
+}

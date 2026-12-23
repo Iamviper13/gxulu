@@ -1,0 +1,153 @@
+/* Gxulu Village Memory Project - base styling.
+ * Reset + typography + layout primitives.
+ * The paper feel comes from color, hairlines, and type - not texture.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: var(--gutter);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: var(--lh-body);
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+main {
+  display: block;
+  padding-block: var(--space-4);
+}
+
+/* Headings - serif display, tight, no default margin collapse surprises */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: var(--lh-tight);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-3);
+  color: var(--ink);
+}
+h1 {
+  font-size: var(--step-display);
+  line-height: var(--lh-display);
+  margin-top: 0;
+}
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+h4 { font-size: var(--step-1); font-style: italic; }
+
+p { margin: 0 0 var(--space-3); }
+
+a {
+  color: var(--hill);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--ochre);
+  text-decoration-thickness: 2px;
+}
+a:focus-visible {
+  outline: 2px solid var(--maize);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+/* Lists - hairline bullets via marker styling */
+ul, ol { padding-left: 1.25em; }
+li { margin: 0 0 var(--space-2); }
+
+/* Quotes - large serif, thin rule, attribution styled */
+blockquote {
+  margin: var(--space-5) 0;
+  padding: 0 0 0 var(--space-4);
+  border-left: 2px solid var(--ochre);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: var(--lh-tight);
+  font-style: italic;
+  color: var(--ink);
+}
+blockquote p:last-child { margin-bottom: 0; }
+blockquote footer,
+blockquote cite {
+  display: block;
+  margin-top: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+}
+
+/* Images - hairline rule + caption */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+figure { margin: var(--space-4) 0; }
+figcaption {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+/* Code / monospace - rarely used but tidy */
+code, pre {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+code {
+  padding: .1em .35em;
+  background: var(--paper-deep);
+  border-radius: var(--radius);
+}
+pre {
+  padding: var(--space-3);
+  background: var(--paper-deep);
+  border: var(--hairline);
+  overflow-x: auto;
+}
+pre code { padding: 0; background: none; }
+
+/* Horizontal rule - a double-rule accent for sectioning */
+hr {
+  border: 0;
+  border-top: var(--hairline);
+  margin: var(--space-5) 0;
+}
+hr::after {
+  content: "";
+  display: block;
+  border-top: 1px solid var(--rule);
+  margin-top: 3px;
+}
+
+/* Selection - ochre tint */
+::selection {
+  background: var(--maize);
+  color: var(--ink);
+}
+
+/* Small helpers used across pages */
+.small-caps {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+}
+.muted { color: var(--ink-soft); }

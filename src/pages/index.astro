@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import LedgerCard from "../components/LedgerCard.astro";
+import RuleDouble from "../components/RuleDouble.astro";
+---
+
+<Base title="Home">
+  <h1>Gxulu</h1>
+  <p class="small-caps">Nyandeni · Eastern Cape</p>
+
+  <p>Gxulu is a village in Ward 29 of Nyandeni Local Municipality,
+  OR Tambo District, Eastern Cape. This is the village's own
+  website: its story, its historical places, its old churches,
+  its people, and its community life.</p>
+
+  <RuleDouble />
+
+  <h2>Explore Gxulu</h2>
+
+  <LedgerCard index="01" title="Our Story" href="/our-story">
+    <p>Gxulu's place in Pondoland and its relationship to Libode.</p>
+  </LedgerCard>
+
+  <LedgerCard index="02" title="Historical Places" href="/historical-places">
+    <p>Places the community remembers.</p>
+  </LedgerCard>
+
+  <LedgerCard index="03" title="Churches" href="/churches">
+    <p>The old churches of Gxulu, documented with the community.</p>
+  </LedgerCard>
+
+  <LedgerCard index="04" title="People" href="/people">
+    <p>Public figures and community memory-keepers.</p>
+  </LedgerCard>
+
+  <LedgerCard index="05" title="Community Life" href="/community-life">
+    <p>The hall, the schools, the irrigation scheme, local organisations.</p>
+  </LedgerCard>
+
+  <RuleDouble />
+
+  <h2>Share your story</h2>
+  <p>If you have a memory of Gxulu, a correction, or a photograph,
+  send it in. We review submissions with community elders before
+  publishing.</p>
+  <p><a href="/share-your-story">Share your story →</a></p>
+</Base>

@@ -1,0 +1,11 @@
+---
+export interface Props {
+  attribution?: string;
+}
+const { attribution } = Astro.props;
+---
+
+<blockquote>
+  <slot />
+  {attribution && <footer>{attribution}</footer>}
+</blockquote>

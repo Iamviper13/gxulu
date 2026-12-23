@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.bak
+npm_build.log
+npm_install.log
+.DS_Store
+Thumbs.db

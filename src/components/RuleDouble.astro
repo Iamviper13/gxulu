@@ -1,0 +1,16 @@
+<hr class="rule-double" />
+
+<style>
+  .rule-double {
+    border: 0;
+    border-top: 1.5px solid var(--ink);
+    margin: var(--space-5) 0;
+    position: relative;
+  }
+  .rule-double::after {
+    content: "";
+    display: block;
+    border-top: 1px solid var(--rule);
+    margin-top: 3px;
+  }
+</style>

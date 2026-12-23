@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import Stamp from "../components/Stamp.astro";
+import RuleDouble from "../components/RuleDouble.astro";
+import MarginNote from "../components/MarginNote.astro";
+import LedgerCard from "../components/LedgerCard.astro";
+import { getCollection } from "astro:content";
+
+const entries = await getCollection("churches");
+const churches = entries
+  .filter((e) => e.data.status !== "record")
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+const context = entries
+  .filter((e) => e.data.status === "record")
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<Base title="Churches">
+  <h1>Churches</h1>
+  <p class="small-caps">The old churches of Gxulu</p>
+
+  <p>The old churches of Gxulu, documented with the community. Nothing
+  is published until elders confirm it. Where memory is incomplete,
+  we say so on the page.</p>
+
+  <RuleDouble />
+
+  <h2>The register</h2>
+  <p class="muted">Entries in this list are confirmed to exist. Their
+  founding dates, early leaders, and histories are being confirmed
+  with community elders. Where that work is incomplete, the gap is
+  marked on the page rather than hidden.</p>
+
+  {churches.map((church) => (
+    <LedgerCard title={church.data.title}>
+      <p>{church.data.summary}</p>
+      <p class="muted small-caps">
+        Founded: {church.data.founding ?? "to be confirmed"} ·
+        Early leaders: {church.data.early_leaders ?? "to be confirmed"}
+      </p>
+      <Stamp status={church.data.status} />
+    </LedgerCard>
+  ))}
+
+  {context.length > 0 && (
+    <>
+      <RuleDouble />
+      <h2>Context</h2>
+      <p class="muted">The nearest major mission station — not in Gxulu,
+      but part of the wider area's religious and educational landscape.</p>
+      {context.map((entry) => (
+        <LedgerCard title={entry.data.title}>
+          <p>{entry.data.summary}</p>
+          <Stamp status="record" />
+        </LedgerCard>
+      ))}
+    </>
+  )}
+
+  <RuleDouble />
+
+  <MarginNote label="More churches to be added">
+    If you know of a church in Gxulu that is not on this list,
+    <a href="/share-your-story">tell us about it</a>.
+  </MarginNote>
+</Base>

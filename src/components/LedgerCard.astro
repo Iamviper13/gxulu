@@ -1,0 +1,48 @@
+---
+export interface Props {
+  index?: string;
+  title: string;
+  href?: string;
+}
+const { index, title, href } = Astro.props;
+const Tag = href ? "a" : "article";
+---
+
+<Tag class="ledger-card" href={href}>
+  {index && <span class="index">{index}</span>}
+  <h3>{title}</h3>
+  <div class="body">
+    <slot />
+  </div>
+</Tag>
+
+<style>
+  .ledger-card {
+    display: block;
+    position: relative;
+    border: var(--hairline);
+    background: var(--paper);
+    padding: var(--space-4);
+    margin-block: var(--space-4);
+    text-decoration: none;
+    color: inherit;
+  }
+  a.ledger-card:hover {
+    background: var(--paper-deep);
+    border-color: var(--ochre);
+  }
+  .ledger-card .index {
+    position: absolute;
+    top: .6rem;
+    right: .8rem;
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    letter-spacing: .1em;
+    color: var(--ink-soft);
+  }
+  .ledger-card h3 {
+    margin: 0 0 var(--space-2);
+    padding-right: 2.5em;
+  }
+  .ledger-card .body > :last-child { margin-bottom: 0; }
+</style>

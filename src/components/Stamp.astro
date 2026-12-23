@@ -1,0 +1,33 @@
+---
+export interface Props {
+  status: "confirmed" | "awaiting" | "record";
+  label?: string;
+}
+const { status, label } = Astro.props;
+const text = label ?? ({
+  confirmed: "Confirmed by elders",
+  awaiting: "Awaiting elders",
+  record: "Public record only",
+} as Record<string, string>)[status];
+---
+
+<span class="stamp" data-status={status}>{text}</span>
+
+<style>
+  .stamp {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step--1);
+    letter-spacing: .02em;
+    padding: .15em .7em;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    transform: rotate(-2.5deg);
+    color: var(--status-confirmed);
+    white-space: nowrap;
+    margin-top: var(--space-2);
+  }
+  .stamp[data-status="awaiting"] { color: var(--status-awaiting); border-style: dashed; }
+  .stamp[data-status="record"] { color: var(--status-record); }
+</style>
